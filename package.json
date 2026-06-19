@@ -1,0 +1,46 @@
+{
+  "name": "roleplay-bank",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Banco digital para economia de roleplay domestico.",
+  "workspaces": [
+    "apps/api",
+    "apps/mobile",
+    "apps/admin"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev-local.mjs",
+    "dev:api": "npm run dev -w @roleplay-bank/api",
+    "dev:mobile": "npm run start -w @roleplay-bank/mobile",
+    "dev:admin": "npm run dev -w @roleplay-bank/admin",
+    "db:generate": "npm run prisma:generate -w @roleplay-bank/api",
+    "db:migrate": "npm run prisma:migrate -w @roleplay-bank/api",
+    "db:seed": "npm run seed -w @roleplay-bank/api",
+    "build": "npm run build -w @roleplay-bank/api && npm run build -w @roleplay-bank/admin",
+    "lint": "npm run lint -w @roleplay-bank/api && npm run lint -w @roleplay-bank/admin",
+    "typecheck": "npm run typecheck -w @roleplay-bank/api && npm run typecheck -w @roleplay-bank/admin",
+    "dev:local": "node scripts/dev-local.mjs",
+    "db:deploy": "npm run prisma:deploy -w @roleplay-bank/api",
+    "start": "npm run db:deploy && npm run start -w @roleplay-bank/api"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "@prisma/engines-version": "^7.8.0-6.3c6e192761c0362d496ed980de936e2f3cebcd3a",
+    "@types/babel__core": "^7.20.5",
+    "@types/babel__generator": "^7.27.0",
+    "@types/babel__template": "^7.4.4",
+    "@types/babel__traverse": "^7.28.0",
+    "@types/estree": "^1.0.9",
+    "@types/node": "^26.0.0",
+    "@types/prop-types": "^15.7.15",
+    "baseline-browser-mapping": "^2.10.38",
+    "p-limit": "^3.1.0"
+  },
+  "dependencies": {
+    "semver": "^7.8.4",
+    "ws": "~8.21.0"
+  }
+}
